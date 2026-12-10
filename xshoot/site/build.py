@@ -341,6 +341,7 @@ def construire_site(data: SiteData, sortie: Path, mesures_dir: Path,
     fichiers = _copier_donnees(mesures_dir, sortie / "donnees")
     commun = {"maj": horodatage_fr(data.genere_le), "version": data.methode_version,
               "licence": config.LICENCE, "editeur": config.EDITEUR,
+              "directeur_publication": config.DIRECTEUR_PUBLICATION,
               "contact": config.CONTACT_EMAIL, "fenetre": config.FENETRE_JOURS}
 
     retenues = sorted((f for f in data.fiches if f.candidat.statut != "non_retenu"),

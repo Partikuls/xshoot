@@ -306,7 +306,7 @@ def test_mentions_et_confidentialite(tmp_path):
     mentions = lire(sortie / "mentions.html")
     for attendu in ["PARTIKULS", "SAS au capital de 3 000 €", "538 555 988 00038",
                     "1 venelle Louis Gallien, 44300 Nantes", config.CONTACT_EMAIL,
-                    "le représentant légal de PARTIKULS", "Cloudflare, Inc.",
+                    "Directeur de la publication : Khelil BEN OSMAN", "Cloudflare, Inc.",
                     "101 Townsend St, San Francisco, CA 94107"]:
         assert attendu in mentions, attendu
     confid = lire(sortie / "confidentialite.html")
