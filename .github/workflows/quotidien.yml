@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # dernier état de main au démarrage, pas le commit du déclenchement
 
       - uses: actions/setup-python@v5
         with:
