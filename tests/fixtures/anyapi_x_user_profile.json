@@ -1,0 +1,36 @@
+{
+ "output": {
+  "found": true,
+  "data": {
+   "avatarUrl": "https://pbs.twimg.com/profile_images/1786323670891106304/-lcTOuYo_normal.jpg",
+   "bio": "Conductrice de bus, militante, candidate du @npa_revo à la présidentielle 2027",
+   "coverUrl": "https://pbs.twimg.com/profile_banners/1430892182190235651/1795459907",
+   "createdUtc": 1629986282,
+   "displayName": "Selma Labib",
+   "followers": 1963,
+   "following": 168,
+   "handle": "SelmaLabib",
+   "id": "1430892182190235651",
+   "location": "",
+   "mediaCount": 467,
+   "pinnedPostIds": [
+    "2067276362377838663"
+   ],
+   "private": false,
+   "tweets": 1540,
+   "verified": true,
+   "website": "https://npa-revolutionnaires.org"
+  }
+ },
+ "provider": "AnyAPI",
+ "costUsd": 0.00011,
+ "items": 1,
+ "replayed": false,
+ "source": {
+  "id": "anonymous-lynx",
+  "name": "Lynx",
+  "kind": "anonymous",
+  "artworkKey": "lynx"
+ },
+ "resultId": "01a25a88-15f1-73e0-9f1e-caec635dc93f"
+}

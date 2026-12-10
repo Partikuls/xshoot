@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block titre %}Comment c'est calculé{% endblock %}
+
+{% block contenu %}
+<article class="texte">
+<h1>Comment c'est calculé</h1>
+<p class="chapo">Ce site montre des <strong>indices</strong>, jamais des verdicts. Chaque indice compare un compte à son propre passé et signale ce qui sort de son habitude. Un indice n'est pas une preuve : il invite à regarder de plus près, il ne dit pas qui est responsable ni pourquoi.</p>
+
+<nav class="sommaire" aria-label="Sommaire">
+  <ol>
+    <li><a href="#sources">Sources</a></li>
+    <li><a href="#couleurs">Comment lire les couleurs</a></li>
+    <li><a href="#indices">Les quatre familles d'indices</a></li>
+    <li><a href="#limites">Limites connues</a></li>
+    <li><a href="#preuve">Ce que les indices ne prouvent pas</a></li>
+    <li><a href="#donnees">Télécharger les données</a></li>
+    <li><a href="#version">Version de la méthode</a></li>
+  </ol>
+</nav>
+
+<h2 id="sources">Sources</h2>
+<p>Uniquement des données publiques de X : profils des candidats (nombre d'abonnés), leurs posts et leurs compteurs (mentions « j'aime », republications, réponses, vues), les réponses publiées sous leurs posts et la localisation que les comptes déclarent sur leur profil. Ces données sont obtenues chaque jour par l'intermédiaire de Treg, un service qui interroge plusieurs fournisseurs de données publiques de X.</p>
+<p>Les relevés ont commencé le {{ m.debut_collecte }}. Aucune source ne fournit l'historique antérieur du nombre d'abonnés : les séries commencent à cette date. Toutes les dates sont exprimées en temps universel (UTC).</p>
+
+<h2 id="couleurs">Comment lire les couleurs</h2>
+<p>Chaque pastille compare les <strong>{{ m.fenetre }} derniers jours</strong> au <strong>propre passé du compte</strong> : les {{ m.baseline }} jours qui précèdent. Un candidat n'est jamais coloré par comparaison avec les autres : un très grand compte et un petit compte sont chacun jugés par rapport à leur propre habitude. La moyenne des candidats apparaît sur les fiches comme simple contexte ; elle ne change aucune couleur.</p>
+<p>Pour chaque indicateur, on calcule un score d'écart robuste : l'écart entre la valeur récente et la médiane du passé, divisé par la dispersion habituelle du compte (la plus grande de 1,4826 × l'écart absolu médian, de 1,2533 × l'écart absolu moyen et d'un plancher propre à chaque famille, décrit plus bas). Le plancher évite qu'un compte très régulier passe au rouge pour une variation minime ; aucun score n'est infini. Un score demande au moins {{ m.points_min }} valeurs passées.</p>
+<p>La pastille d'une famille reflète son indicateur le plus écarté sur les {{ m.fenetre }} derniers jours :</p>
+<ul class="liste-pastilles">
+  <li><span class="pastille p-habituel">{{ libelles.habituel }}</span> score inférieur à {{ m.seuil_orange }} ;</li>
+  <li><span class="pastille p-inhabituel">{{ libelles.inhabituel }}</span> score d'au moins {{ m.seuil_orange }} ;</li>
+  <li><span class="pastille p-tres_inhabituel">{{ libelles.tres_inhabituel }}</span> score d'au moins {{ m.seuil_rouge }} ;</li>
+  <li><span class="pastille p-insuffisant">{{ libelles.insuffisant }}</span> tant que le compte n'a pas {{ m.historique_min }} jours d'historique propre, ou quand l'échantillon est trop petit pour conclure (planchers ci-dessous).</li>
+</ul>
+<p>Les événements publics connus (débat, émission, annonce) sont affichés sur le graphique des abonnés pour aider à la lecture ; ils ne baissent jamais une couleur. Le tri « Anomalies » de l'accueil range les comptes par nombre de pastilles « {{ libelles.tres_inhabituel }} », puis « {{ libelles.inhabituel }} », puis par score le plus élevé, et par ordre alphabétique en cas d'égalité.</p>
+
+<h2 id="indices">Les quatre familles d'indices</h2>
+
+<h3>Abonnés</h3>
+<p>Gain net d'abonnés par jour, à partir du relevé quotidien du profil. Un écart fort est signalé dans les deux sens : un pic, ou une chute brutale (par exemple quand X supprime en masse des comptes).</p>
+<ul>
+  <li>Quand un relevé manque, le gain mesuré sur l'intervalle est réparti également sur les jours de cet intervalle : un jour manqué n'est jamais compté comme un pic, ni comme un zéro.</li>
+  <li>Le passé de référence ne retient que les gains mesurés entre deux relevés consécutifs (les jours reconstitués ne l'élargissent pas).</li>
+  <li>Plancher de dispersion : {{ m.abonnes_echelle_min }} abonnés par jour, ou {{ m.abonnes_echelle_relative }} du nombre d'abonnés si c'est plus.</li>
+  <li>Le graphique montre les {{ m.serie_jours }} derniers jours.</li>
+</ul>
+
+<h3>Engagement</h3>
+<p>Pour chaque post du candidat (hors réponses), quatre rapports : mentions « j'aime » par vue, republications par « j'aime », réponses par « j'aime », vues par abonné.</p>
+<ul>
+  <li>Les posts sont comparés à âge égal : chacun est mesuré {{ m.age_post }} jours après le jour de sa publication (en heure UTC), quand son engagement est presque stabilisé. Les retweets ne sont pas comptés : seuls les posts écrits par le compte le sont.</li>
+  <li>On compare la médiane des posts des {{ m.fenetre }} derniers jours (au moins {{ m.ratio_fenetre_min }} posts) aux posts du passé de référence (au moins {{ m.ratio_baseline_min }} posts).</li>
+  <li>Les rapports « par j'aime » ne sont calculés qu'à partir de {{ m.likes_min }} mentions « j'aime », les rapports « par vue » qu'à partir de {{ m.vues_min }} vues.</li>
+  <li>Si un post affiche plus de {{ m.likes_par_vue_max }} mention « j'aime » par vue, son compteur de vues est jugé invraisemblable et ignoré.</li>
+  <li>Plancher de dispersion : {{ m.ratio_echelle_relative }} de la médiane passée.</li>
+  <li>Sur le graphique, un point est entouré quand le rapport « j'aime » par vue de ce post atteint à lui seul un score de {{ m.seuil_rouge }}.</li>
+</ul>
+
+<h3>Qui répond</h3>
+<p>Chaque jour, pour chaque candidat, les réponses aux {{ m.posts_reponses }} posts les plus commentés sont lues (jusqu'à {{ m.pages_reponses }} pages par post). Un post dont moins de {{ m.reponses_min }} réponses ont pu être lues n'est pas mesuré. Seules des proportions sont conservées :</p>
+<ul>
+  <li><strong>{{ parts.part_moins_30j }}</strong> et <strong>{{ parts.part_moins_90j | lower }}</strong> : la date de création d'un compte se déduit de son identifiant X. Les comptes trop anciens pour cela (antérieurs à 2014 environ) sont comptés à part comme « anciens », affichés mais pas utilisés pour les couleurs.</li>
+  <li><strong>{{ parts.part_photo_defaut }}</strong> : photo de profil par défaut de X.</li>
+  <li><strong>{{ parts.part_pseudo_genere }}</strong> : pseudo formé de lettres suivies d'au moins {{ m.chiffres_pseudo }} chiffres, typique des noms attribués automatiquement.</li>
+  <li><strong>{{ parts.part_dupliquees }}</strong> : réponses dont les suites de trois mots se recouvrent à au moins {{ m.jaccard }} (indice de Jaccard), publiées par des auteurs distincts. Les réponses de moins de {{ m.mots_min_doublon }} mots ne comptent jamais comme doublons (« Bravo ! » répété n'est pas une campagne).</li>
+  <li><strong>{{ parts.part_rafale_5min }}</strong>.</li>
+</ul>
+<p>Chaque part des {{ m.fenetre }} derniers jours, regroupée, est comparée à la même part sur le passé de référence par un test de deux proportions (score z). Pour conclure, il faut au moins {{ m.reponses_posts_min }} posts distincts dans la période récente (un seul post viral ne suffit pas), {{ m.n_fenetre_min }} réponses dans la période récente et {{ m.n_baseline_min }} dans le passé de référence. Un écart de moins de {{ m.effet_min_points }} points, ou moins de {{ m.occurrences_min }} cas dans la période récente, donne un score nul.</p>
+
+<h3>Géographie &amp; langues (indice secondaire)</h3>
+<p>Deux parts, comparées au passé du compte par le même test de deux proportions : les auteurs de réponses dont la localisation déclarée est à l'étranger ou fantaisiste, et les réponses écrites dans une autre langue que le français (langue détectée par X ; les réponses sans texte ou de langue indéterminée sont écartées). Il faut au moins {{ m.geo_jours_min }} jours de mesure distincts dans la période récente. Un relevé de localisation portant sur moins de {{ m.profils_min }} profils n'est pas conservé. La localisation déclarée est classée en quatre catégories : France, étranger, non renseignée, fantaisiste ou illisible. Un échantillon d'abonnés visibles (une page, au plus {{ m.limite_abonnes }} comptes, chaque lundi) complète l'affichage quand les auteurs de réponses manquent.</p>
+
+<h2 id="limites">Limites connues</h2>
+<ul>
+  <li>La localisation déclarée est un texte libre : chacun écrit ce qu'il veut, elle est facile à falsifier et beaucoup de comptes ne la renseignent pas.</li>
+  <li>Certains noms de lieux sont ambigus (Nice, Tours, Orléans… existent aussi ailleurs ou sont des mots courants) : le classement automatique peut se tromper.</li>
+  <li>Le pays de connexion qu'affiche X (« À propos de ce compte ») n'est fourni par aucune de nos sources : il n'est pas utilisé.</li>
+  <li>Les compteurs de vues sont parfois invraisemblables : quand un post affiche plus de {{ m.likes_par_vue_max }} mention « j'aime » par vue, ses vues sont ignorées.</li>
+  <li>Les réponses de moins de {{ m.mots_min_doublon }} mots ne comptent jamais comme doublons, même si elles sont identiques.</li>
+  <li>Les réponses sont échantillonnées ({{ m.posts_reponses }} posts par jour et par candidat) et les abonnés visibles ne sont qu'un échantillon, sans ordre chronologique.</li>
+  <li>Un candidat suivi par des comptes automatisés n'en est pas forcément à l'origine : n'importe qui, y compris un adversaire, peut en payer pour gonfler un compte ou le discréditer.</li>
+  <li>Le hasard seul produit parfois une couleur : même sans aucune manipulation, un candidat peut afficher une semaine « {{ libelles.inhabituel }} » pour les abonnés {{ m.frequence_hasard }}. Une pastille isolée se lit avec prudence ; une répétition, ou plusieurs familles en même temps, sont plus parlantes.</li>
+  <li>Tant que l'historique propre d'un compte est inférieur à {{ m.historique_min }} jours, ses pastilles restent « {{ libelles.insuffisant }} ».</li>
+</ul>
+
+<h2 id="preuve">Ce que les indices ne prouvent pas</h2>
+<p>Une couleur dit seulement qu'une mesure sort de l'habitude du compte. Elle ne dit pas qui en est à l'origine, ni s'il y a eu manipulation : un passage télévisé, une polémique ou un post repris par un média peuvent produire les mêmes signaux. Le même calcul, les mêmes seuils et la même mise en page s'appliquent à tous les candidats.</p>
+
+<h2 id="donnees">Télécharger les données</h2>
+<p>Les mesures publiées sont des agrégats : aucune donnée individuelle d'utilisateur de X. Elles sont en ajout seul : une ligne publiée n'est jamais modifiée. Les couleurs sont recalculées à chaque mise à jour à partir de ces fichiers.</p>
+<ul>
+  {% for f in fichiers %}
+  <li><a href="donnees/{{ f.nom }}">{{ f.nom }}</a> : {{ f.description }}</li>
+  {% endfor %}
+  <li><a href="donnees/LICENCE.txt">LICENCE.txt</a></li>
+</ul>
+<p>Licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">{{ licence }}</a> : réutilisation libre, avec l'attribution « {{ attribution }} ».</p>
+
+<h2 id="version">Version de la méthode</h2>
+<p>Méthode en vigueur : <strong>v{{ version }}</strong>. Tout changement de calcul change ce numéro et s'ajoute au journal ci-dessous ; aucune donnée publiée n'est retouchée après coup.</p>
+<h3>Journal des changements</h3>
+<ul class="journal">
+  {% for entree in changelog %}
+  <li>{{ entree }}</li>
+  {% endfor %}
+</ul>
+</article>
+{% endblock %}

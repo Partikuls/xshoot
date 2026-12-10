@@ -1,0 +1,199 @@
+/* xshoot — feuille de style unique, sans ressource externe. */
+:root {
+  --texte: #1f2937;
+  --discret: #4b5563;
+  --filet: #e5e7eb;
+  --fond-doux: #f9fafb;
+  --lien: #1d4ed8;
+  --gris: #e5e7eb;
+  --orange: #f59e0b;
+  --rouge: #b91c1c;
+  --bleu: #1d4ed8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--texte);
+  background: #fff;
+}
+
+a { color: var(--lien); }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--bleu);
+  outline-offset: 2px;
+}
+
+main { max-width: 1100px; margin: 0 auto; padding: 0 16px 32px; }
+
+/* En-tête et pied --------------------------------------------------------------------------- */
+.entete-site {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px;
+  max-width: 1100px; margin: 0 auto; padding: 12px 16px;
+  border-bottom: 1px solid var(--filet);
+}
+.marque { font-weight: 700; font-size: 1.2rem; color: var(--texte); text-decoration: none; }
+.accroche { color: var(--discret); font-size: .9rem; }
+.entete-site nav { margin-left: auto; display: flex; gap: 16px; }
+
+.pied {
+  max-width: 1100px; margin: 0 auto; padding: 16px;
+  border-top: 1px solid var(--filet);
+  color: var(--discret); font-size: .875rem;
+}
+.pied p { margin: 4px 0; }
+
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 24px 0 8px; }
+h2 { font-size: 1.2rem; margin: 28px 0 8px; }
+h3 { font-size: 1rem; margin: 16px 0 4px; }
+
+/* Pastilles : couleur ET libellé, contraste AA ------------------------------------------------ */
+.pastille {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: .8rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.p-habituel { background: var(--gris); color: #1f2937; border-color: #d1d5db; }
+.p-inhabituel { background: var(--orange); color: #1f2937; border-color: #b45309; }
+.p-tres_inhabituel { background: var(--rouge); color: #fff; border-color: #7f1d1d; }
+.p-insuffisant {
+  color: #1f2937;
+  border-color: #9ca3af;
+  background: repeating-linear-gradient(135deg, #fff 0 4px, #e5e7eb 4px 8px);
+  font-weight: 500;
+}
+
+/* Accueil ---------------------------------------------------------------------------------- */
+.intro p { max-width: 75ch; }
+.maj { color: var(--discret); }
+.lien-methode { font-weight: 600; }
+.legende .pastille { margin: 2px 4px 2px 0; }
+
+.tri { margin: 16px 0 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tri[hidden] { display: none; }
+.tri button {
+  font: inherit; font-size: .875rem;
+  padding: 4px 12px; border-radius: 16px;
+  border: 1px solid #9ca3af; background: #fff; color: var(--texte); cursor: pointer;
+}
+.tri button[aria-pressed="true"] { background: var(--texte); color: #fff; border-color: var(--texte); }
+
+.defile { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.defile:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
+table.comparatif { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.comparatif caption { text-align: left; color: var(--discret); font-size: .875rem; padding: 4px 0; }
+.comparatif th, .comparatif td {
+  padding: 8px; border-bottom: 1px solid var(--filet); text-align: left; vertical-align: middle;
+}
+.comparatif thead th {
+  font-size: .75rem; text-transform: uppercase; letter-spacing: .02em;
+  color: var(--discret); font-weight: 600;
+}
+.comparatif thead th.groupe { text-align: center; border-bottom: 1px solid #d1d5db; }
+.comparatif tbody tr:hover { background: var(--fond-doux); }
+.comparatif tbody tr.cliquable { cursor: pointer; }
+.comparatif tbody th { font-weight: 600; min-width: 10em; }
+.lien-ligne { color: var(--lien); }
+.statut { display: block; font-weight: 400; font-size: .75rem; color: var(--discret); }
+.nombre { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sans-compte { color: var(--discret); font-style: italic; white-space: nowrap; }
+.retirees { margin-top: 32px; }
+
+/* Fiche candidat --------------------------------------------------------------------------- */
+.retour { margin: 16px 0 0; }
+.entete-fiche h1 { margin-top: 8px; }
+.identite { margin: 0 0 8px; color: var(--discret); }
+.identite strong { color: var(--texte); }
+.rappel-pastilles { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.lecture { color: var(--discret); font-size: .9rem; max-width: 75ch; }
+
+.panneaux { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
+@media (min-width: 760px) {
+  .panneaux { grid-template-columns: 1fr 1fr; }
+}
+.panneau { border: 1px solid var(--filet); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.panneau h2 { font-size: 1.05rem; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.panneau h3 { font-size: .9rem; margin: 12px 0 4px; }
+.note, .vide { font-size: .85rem; color: var(--discret); margin: 6px 0; }
+.posts-anormaux { margin: 4px 0; padding-left: 20px; font-size: .9rem; }
+.parts { list-style: none; padding: 0; margin: 0; }
+.parts li { display: grid; gap: 3px; font-size: .875rem; }
+.parts li + li { margin-top: 10px; }
+.part-libelle { font-weight: 600; }
+.piste { display: block; background: var(--fond-doux); border-radius: 2px; }
+.part-texte { color: var(--discret); }
+.part-texte strong { color: var(--texte); }
+.evenements { margin: 4px 0; padding-left: 20px; font-size: .875rem; }
+
+.info { margin-top: 10px; font-size: .875rem; }
+.info summary { cursor: pointer; color: var(--lien); width: fit-content; }
+.info p { margin: 6px 0; color: var(--texte); }
+
+/* Graphiques SVG : couleurs portées par les classes (fill/stroke = currentColor) */
+.graphique { color: var(--discret); background: var(--fond-doux); border-radius: 6px; padding: 4px; }
+.graphique svg { display: block; width: 100%; height: auto; }
+.graphique .zero { color: #9ca3af; }
+.graphique .barre { color: #4b5563; }
+.graphique .barre.anomalie, .graphique .marque-anomalie { color: var(--rouge); }
+.graphique .evenement { color: var(--bleu); }
+.graphique .point { color: #4b5563; opacity: .8; }
+.graphique .point.anomalie, .graphique .anneau { color: var(--rouge); opacity: 1; }
+.graphique .valeur { color: #4b5563; }
+.graphique .reference { color: #9ca3af; }
+
+table.repartition { width: 100%; border-collapse: collapse; font-size: .875rem; }
+.repartition th { text-align: left; font-weight: 400; padding: 3px 8px 3px 0; width: 40%; }
+.repartition td { padding: 3px 0; }
+.repartition td:nth-child(2) { width: 45%; }
+.jauge { display: block; height: 10px; min-width: 1px; background: #4b5563; border-radius: 2px; }
+.jauge.reference { background: #9ca3af; }
+.repartition .nombre { padding-left: 8px; }
+
+/* Pages de texte --------------------------------------------------------------------------- */
+.texte { max-width: 75ch; }
+.chapo { font-size: 1.05rem; }
+.sommaire ol { padding-left: 20px; }
+.liste-pastilles { list-style: none; padding: 0; }
+.liste-pastilles li { margin: 6px 0; }
+.liste-pastilles .pastille { margin-right: 6px; }
+.journal li { font-variant-numeric: tabular-nums; }
+
+/* Accueil sur téléphone : chaque ligne devient une carte (nom, parti + abonnés, 4 pastilles en
+   2 × 2). Les lignes restent des <tr> du même <tbody> : tri.js fonctionne à l'identique. */
+@media (max-width: 640px) {
+  .comparatif thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+  }
+  table.comparatif, .comparatif tbody, .comparatif caption { display: block; }
+  .comparatif tbody tr {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px;
+    padding: 12px 0; border-bottom: 1px solid var(--filet);
+  }
+  .comparatif tbody th, .comparatif tbody td { display: block; padding: 0; border: 0; min-width: 0; }
+  .comparatif tbody th { grid-column: 1 / -1; font-size: 1rem; }
+  .comparatif td.nombre { text-align: left; }
+  .comparatif td[data-libelle]::before, .comparatif td[data-famille]::before {
+    display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .02em;
+    color: var(--discret); font-weight: 600;
+  }
+  .comparatif td[data-libelle]::before { content: attr(data-libelle); }
+  .comparatif td[data-famille]::before { content: attr(data-famille); }
+  .comparatif .pastille { white-space: normal; }
+}
+
+@media (max-width: 480px) {
+  body { font-size: 15px; }
+  h1 { font-size: 1.35rem; }
+  .entete-site nav { margin-left: 0; }
+}

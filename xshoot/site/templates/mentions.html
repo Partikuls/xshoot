@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block titre %}Mentions légales{% endblock %}
+
+{% block contenu %}
+<article class="texte">
+<h1>Mentions légales</h1>
+
+<h2>Éditeur</h2>
+<p>{{ editeur | upper }}, SAS au capital de 3 000 €, SIRET 538 555 988 00038, 1 venelle Louis Gallien, 44300 Nantes, France — contact : <a href="mailto:{{ contact }}">{{ contact }}</a>.</p>
+
+<h2>Directeur de la publication</h2>
+<p>Directeur de la publication : le représentant légal de {{ editeur | upper }}.</p>
+
+<h2>Hébergeur</h2>
+<p>Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis.</p>
+
+<h2>Signaler une erreur</h2>
+<p>Équipes de campagne, journalistes, lecteurs : pour signaler une erreur ou contester une mesure, écrivez à <a href="mailto:{{ contact }}">{{ contact }}</a>. Chaque signalement est examiné ; une correction de méthode est publiée dans le <a href="methode.html#version">journal des changements</a>.</p>
+
+<h2>Données et réutilisation</h2>
+<p>Les données publiées sur ce site sont diffusées sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">{{ licence }}</a>. Voir aussi la <a href="confidentialite.html">politique de confidentialité</a>.</p>
+</article>
+{% endblock %}

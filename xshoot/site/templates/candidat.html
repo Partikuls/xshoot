@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+
+{% block titre %}{{ fiche.nom }}{% endblock %}
+
+{% block contenu %}
+<p class="retour"><a href="../index.html">← Tous les candidats</a></p>
+<section class="entete-fiche">
+  <h1>{{ fiche.nom }}</h1>
+  <p class="identite">
+    <a href="{{ fiche.url_profil }}">@{{ fiche.handle }}</a> · {{ fiche.parti }} · {{ fiche.statut }}
+    {% if fiche.abonnes is not none %} · <strong>{{ fiche.abonnes }}</strong> abonnés{% endif %}
+  </p>
+  <ul class="rappel-pastilles">
+    {% for cle, p in fiche.pastilles.items() %}
+    <li>{{ p.famille }} : <span class="pastille p-{{ p.valeur }}">{{ p.libelle }}</span></li>
+    {% endfor %}
+  </ul>
+  <p class="lecture">Chaque couleur compare les {{ fenetre }} derniers jours au propre passé du compte. Un indice n'est pas une preuve : voir la <a href="../methode.html">méthode</a> et ses limites.</p>
+</section>
+
+<div class="panneaux">
+  <section class="panneau" aria-labelledby="p-abonnes">
+    <h2 id="p-abonnes">Nouveaux abonnés par jour <span class="pastille p-{{ fiche.pastilles.abonnes.valeur }}">{{ fiche.pastilles.abonnes.libelle }}</span></h2>
+    <div class="graphique">{{ fiche.svg_gains }}</div>
+    <p class="note">Barre marquée d'un triangle : jour inhabituel. Ligne pointillée : événement public connu.</p>
+    {% if fiche.evenements %}
+    <h3>Événements publics sur la période</h3>
+    <ul class="evenements">
+      {% for e in fiche.evenements %}
+      <li>{{ e.date }} : {{ e.libelle }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    <details class="info">
+      <summary>ⓘ Comment lire</summary>
+      <p>Chaque barre indique le nombre net d'abonnés gagnés (ou perdus) ce jour-là ; un jour marqué s'écarte fortement du rythme habituel du compte, à la hausse comme à la baisse. Un pic peut s'expliquer par un passage télévisé, un débat ou une annonce, signalés par une ligne pointillée quand ils sont connus.</p>
+      <p>Un compte peut être suivi, aimé ou amplifié par des tiers à son insu, y compris par des adversaires.</p>
+      <p><strong>Un indice n'est pas une preuve.</strong></p>
+    </details>
+  </section>
+
+  <section class="panneau" aria-labelledby="p-engagement">
+    <h2 id="p-engagement">Engagement par post <span class="pastille p-{{ fiche.pastilles.engagement.valeur }}">{{ fiche.pastilles.engagement.libelle }}</span></h2>
+    <div class="graphique">{{ fiche.svg_engagement }}</div>
+    {% if fiche.posts_anormaux %}
+    <p class="note">Posts mis en évidence (point entouré) :</p>
+    <ul class="posts-anormaux">
+      {% for p in fiche.posts_anormaux %}
+      <li>{% if p.url %}<a href="{{ p.url }}">post du {{ p.date }}, voir sur X</a>{% else %}post du {{ p.date }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    <details class="info">
+      <summary>ⓘ Comment lire</summary>
+      <p>Chaque point est un post du compte, placé selon sa part de mentions « j'aime » par vue, mesurée quelques jours après sa publication. Un point entouré s'écarte fortement des posts habituels du compte.</p>
+      <p>Un compte peut être suivi, aimé ou amplifié par des tiers à son insu, y compris par des adversaires.</p>
+      <p><strong>Un indice n'est pas une preuve.</strong></p>
+    </details>
+  </section>
+
+  <section class="panneau" aria-labelledby="p-reponses">
+    <h2 id="p-reponses">Qui répond <span class="pastille p-{{ fiche.pastilles.reponses.valeur }}">{{ fiche.pastilles.reponses.libelle }}</span></h2>
+    {% if fiche.reponses %}
+    <p class="note">Comptes qui ont répondu aux posts du compte sur les {{ fenetre }} derniers jours. Barre foncée : ce compte ; barre claire : moyenne des candidats sur la même période.</p>
+    <ul class="parts">
+      {% for r in fiche.reponses %}
+      <li>
+        <span class="part-libelle">{{ r.libelle }}</span>
+        <span class="piste"><span class="jauge" style="width: {{ r.largeur }}%"></span></span>
+        {% if r.reference is not none %}<span class="piste"><span class="jauge reference" style="width: {{ r.largeur_reference }}%"></span></span>{% endif %}
+        <span class="part-texte"><strong>{{ r.valeur }}</strong>{% if r.reference is not none %} · moyenne des candidats {{ r.reference }}{% endif %}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="vide">Pas encore de données sur les {{ fenetre }} derniers jours.</p>
+    {% endif %}
+    <details class="info">
+      <summary>ⓘ Comment lire</summary>
+      <p>Ces parts décrivent les comptes qui répondent au candidat, à côté de la moyenne des candidats sur la même période. Beaucoup de comptes très récents, sans photo ou aux réponses identiques peuvent signaler une amplification coordonnée, mais aussi un débat très suivi.</p>
+      <p>Un compte peut être suivi, aimé ou amplifié par des tiers à son insu, y compris par des adversaires.</p>
+      <p><strong>Un indice n'est pas une preuve.</strong></p>
+    </details>
+  </section>
+
+  <section class="panneau" aria-labelledby="p-geo">
+    <h2 id="p-geo">Géographie &amp; langues <span class="pastille p-{{ fiche.pastilles.geo.valeur }}">{{ fiche.pastilles.geo.libelle }}</span></h2>
+    <h3>Localisation déclarée</h3>
+    {% if fiche.geo %}
+    <table class="repartition">
+      {% for g in fiche.geo %}
+      <tr><th scope="row">{{ g.libelle }}</th><td><span class="jauge" style="width: {{ g.largeur }}%"></span></td><td class="nombre">{{ g.texte }}</td></tr>
+      {% endfor %}
+    </table>
+    {% else %}
+    <p class="vide">Pas encore de données sur les {{ fenetre }} derniers jours.</p>
+    {% endif %}
+    <h3>Langue des réponses</h3>
+    {% if fiche.langues %}
+    <table class="repartition">
+      {% for g in fiche.langues %}
+      <tr><th scope="row">{{ g.libelle }}</th><td><span class="jauge" style="width: {{ g.largeur }}%"></span></td><td class="nombre">{{ g.texte }}</td></tr>
+      {% endfor %}
+    </table>
+    {% else %}
+    <p class="vide">Pas encore de données sur les {{ fenetre }} derniers jours.</p>
+    {% endif %}
+    <details class="info">
+      <summary>ⓘ Comment lire</summary>
+      <p>Localisation déclarée par un échantillon d'auteurs de réponses (à défaut, d'abonnés visibles) et langue des réponses. La localisation est un texte libre que chacun remplit à sa guise : c'est un indice secondaire.</p>
+      <p>Un compte peut être suivi, aimé ou amplifié par des tiers à son insu, y compris par des adversaires.</p>
+      <p><strong>Un indice n'est pas une preuve.</strong></p>
+    </details>
+  </section>
+</div>
+{% endblock %}

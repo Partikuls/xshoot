@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block titre %}Confidentialité{% endblock %}
+
+{% block contenu %}
+<article class="texte">
+<h1>Confidentialité</h1>
+
+<h2>Votre visite</h2>
+<p>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience ni aucun traceur. Il ne charge aucune ressource externe (ni police, ni script, ni image d'un autre site).</p>
+
+<h2>Données traitées</h2>
+<ul>
+  <li>Les données publiques des comptes X des candidats : profil, nombre d'abonnés, posts et leurs compteurs.</li>
+  <li>Des statistiques agrégées sur les comptes qui répondent aux candidats ou qui les suivent : âge des comptes, photo de profil par défaut, forme du pseudo, langue des réponses, localisation déclarée classée en grandes catégories (France, étranger, non renseignée, fantaisiste).</li>
+</ul>
+<p>Seuls ces agrégats sont publiés. Aucun compte de particulier n'est nommé ni listé sur le site ou dans les données téléchargeables : répondre à un candidat peut révéler une opinion politique, une donnée sensible au sens du RGPD.</p>
+
+<h2>Données brutes</h2>
+<p>Les réponses brutes des fournisseurs de données contiennent des données d'utilisateurs de X : pseudonymes publics, textes des réponses aux candidats et données de profil publiques (par exemple localisation déclarée, date de création du compte, photo de profil, nombre d'abonnés). Elles sont conservées dans un stockage privé, uniquement pour pouvoir recalculer les agrégats si une définition change. Elles ne sont jamais publiées et seront supprimées le {{ suppression }}.</p>
+
+<h2>Responsable du traitement et base légale</h2>
+<p>Responsable du traitement : {{ editeur | upper }} (voir les <a href="mentions.html">mentions légales</a>). Base légale : l'intérêt légitime à informer le public sur un sujet d'intérêt général, la sincérité du débat électoral en ligne.</p>
+
+<h2>Vos droits</h2>
+<p>Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation et d'opposition. Pour l'exercer, écrivez à <a href="mailto:{{ contact }}">{{ contact }}</a>. Vous pouvez aussi adresser une réclamation à la CNIL : <a href="https://www.cnil.fr/fr/plaintes">www.cnil.fr/fr/plaintes</a>.</p>
+</article>
+{% endblock %}

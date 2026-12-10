@@ -1,0 +1,79 @@
+name: quotidien
+
+on:
+  schedule:
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: quotidien
+  cancel-in-progress: false
+
+jobs:
+  quotidien:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer le paquet
+        run: pip install .
+
+      - name: Collecte du jour
+        id: collecte
+        continue-on-error: true
+        env:
+          TREG_TOKEN: ${{ secrets.TREG_TOKEN }}
+        run: python -m xshoot.run_daily
+
+      - name: Envoyer les réponses brutes vers R2 (privé, UE)
+        if: always()
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -d brut ] && [ -n "$(ls -A brut)" ]; then
+            for f in brut/*; do
+              npx --yes wrangler@4 r2 object put "xshoot-brut/$GITHUB_RUN_ID/$(basename "$f")" \
+                --file "$f" --remote --jurisdiction eu --content-type application/gzip
+            done
+          else
+            echo "brut/ est vide : rien à envoyer."
+          fi
+
+      - name: Commiter les mesures
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mesures
+          if ! git diff --cached --quiet; then
+            git commit -m "mesures: relevé du $(date -u +%F)"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Générer le site
+        id: build
+        if: always()
+        run: python -m xshoot.site.build --sortie site_out
+
+      - name: Déployer sur Cloudflare Pages
+        if: always() && steps.build.outcome == 'success'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site_out --project-name=xshoot --branch=main
+
+      - name: Alerter si la collecte a échoué
+        if: always() && steps.collecte.outcome == 'failure'
+        run: |
+          echo "La collecte a échoué (code 2 = solde Treg épuisé, 1 = profils en échec). Voir l'étape « Collecte du jour »."
+          exit 1

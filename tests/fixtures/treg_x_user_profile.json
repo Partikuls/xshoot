@@ -1,0 +1,121 @@
+{
+ "output": {
+  "username": "EmmanuelMacron",
+  "user_id": "1976143068",
+  "name": "Emmanuel Macron",
+  "followers": 11075816,
+  "following": 706,
+  "posts_count": 16098,
+  "is_verified": true,
+  "description": "Président de la République française."
+ },
+ "raw": {
+  "data": {
+   "meta": {
+    "blocked": [],
+    "elapsed_ms": 204,
+    "from_cache": false,
+    "llm_calls": 0,
+    "pages_fetched": 2,
+    "partial": false,
+    "warnings": [
+     "module: x-profile: @EmmanuelMacron · 11075816 followers · 16098 tweets"
+    ]
+   },
+   "recipe": "x-profile",
+   "usage": {
+    "boxes": [
+     "gate",
+     "recipe"
+    ],
+    "cache": "miss",
+    "engine": "recipe",
+    "lines": [
+     {
+      "about": "the call",
+      "boxes": [
+       "gate"
+      ],
+      "cache": "miss",
+      "call": "recipes",
+      "engine": "gate",
+      "units": 1
+     },
+     {
+      "attempts": 1,
+      "cache": "api",
+      "call": "scrape",
+      "engine": "api",
+      "proxy": "isp",
+      "units": 1,
+      "url": "https://api.x.com/…"
+     },
+     {
+      "attempts": 1,
+      "cache": "api",
+      "call": "scrape",
+      "engine": "api",
+      "proxy": "isp",
+      "units": 1,
+      "url": "https://x.com/…"
+     }
+    ],
+    "remaining_before": {
+     "concurrent": 1343,
+     "requests": 1957,
+     "search": 2868
+    },
+    "units": 3
+   },
+   "version": 3
+  },
+  "request_id": "req_5be9768a1e20c0d6",
+  "rows": [
+   {
+    "banner": "https://pbs.twimg.com/profile_banners/1976143068/1723452442",
+    "bio": "Président de la République française.",
+    "created": "2013-10-20T19:35:28Z",
+    "followers": 11075816,
+    "following": 706,
+    "image": "https://pbs.twimg.com/profile_images/1550535324501164032/0lTW_4tj_400x400.jpg",
+    "location": "France",
+    "media_count": 7657,
+    "name": "Emmanuel Macron",
+    "pinned_posts": [],
+    "private": false,
+    "tweets": 16098,
+    "user_id": "1976143068",
+    "username": "EmmanuelMacron",
+    "verified": true,
+    "website": "http://elysee.fr"
+   }
+  ],
+  "took_ms": 206,
+  "tool": "x-profile",
+  "usage": {
+   "credits": 0.19
+  }
+ },
+ "_treg": {
+  "served_by": "crawl4ai.x.user.profile",
+  "provider": "crawl4ai",
+  "tier": "platform",
+  "outcome": "hit",
+  "tried": [
+   {
+    "endpoint_id": "crawl4ai.x.user.profile",
+    "provider": "crawl4ai",
+    "outcome": "hit",
+    "status": 200,
+    "charged_micro": 190
+   }
+  ],
+  "charged_micro": 190,
+  "dropped": [
+   {
+    "endpoint_id": "justoneapi.x.twitter-get-user-detail-v1",
+    "why": "needs {user_id}"
+   }
+  ]
+ }
+}

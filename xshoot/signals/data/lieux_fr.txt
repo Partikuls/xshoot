@@ -1,0 +1,98 @@
+# Régions, grandes villes et abréviations françaises (un lieu par ligne)
+auvergne-rhone-alpes
+bourgogne-franche-comte
+bretagne
+centre-val de loire
+corse
+grand est
+hauts-de-france
+ile-de-france
+idf
+normandie
+nouvelle-aquitaine
+occitanie
+pays de la loire
+provence-alpes-cote d'azur
+paca
+paris
+marseille
+lyon
+toulouse
+nice
+nantes
+montpellier
+strasbourg
+bordeaux
+lille
+rennes
+reims
+saint-etienne
+le havre
+toulon
+grenoble
+dijon
+angers
+nimes
+villeurbanne
+clermont-ferrand
+le mans
+aix-en-provence
+brest
+tours
+amiens
+limoges
+annecy
+perpignan
+boulogne-billancourt
+metz
+besancon
+orleans
+rouen
+mulhouse
+caen
+nancy
+argenteuil
+saint-denis
+montreuil
+roubaix
+tourcoing
+avignon
+dunkerque
+nanterre
+poitiers
+creteil
+versailles
+pau
+la rochelle
+calais
+cannes
+antibes
+ajaccio
+bastia
+colombes
+asnieres-sur-seine
+courbevoie
+vitry-sur-seine
+aulnay-sous-bois
+rueil-malmaison
+saint-nazaire
+cergy
+valence
+bayonne
+troyes
+lorient
+quimper
+vannes
+saint-malo
+chambery
+niort
+beziers
+colmar
+la reunion
+saint-denis de la reunion
+martinique
+guadeloupe
+guyane
+mayotte
+nouvelle-caledonie
+polynesie francaise

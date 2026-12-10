@@ -1,0 +1,93 @@
+{
+ "output": {
+  "posts": [
+   {
+    "id": "2110772186881368200",
+    "url": "https://x.com/JLMelenchon/status/2110772186881368200",
+    "text": "La liquidation judiciaire de la Fonderie de Bretagne est une calamité industrielle entièrement due à la politique du gouvernement. Que ce gouvernement ne détruise pas tout avant de partir !\n\nL'usine, les ouvriers et le site doivent être maintenus par une nationalisation temporaire, le temps que nous arrivions au pouvoir pour garantir la souveraineté industrielle ! Pensées solidaires à tous les ouvriers et à leurs familles.",
+    "authorId": "80820758",
+    "authorName": "Jean-Luc Mélenchon",
+    "authorUsername": "JLMelenchon",
+    "authorImage": "https://pbs.twimg.com/profile_images/2118639328540635136/p5MJYfmI_normal.jpg",
+    "authorFollowers": 2760430,
+    "authorVerified": true,
+    "createdUtc": 1792082280,
+    "conversationId": "2110772186881368200",
+    "inReplyToId": null,
+    "isReply": false,
+    "lang": "fr",
+    "likeCount": 2120,
+    "retweetCount": 672,
+    "replyCount": 245,
+    "quoteCount": 20,
+    "bookmarkCount": 30,
+    "viewCount": 80483,
+    "media": []
+   },
+   {
+    "id": "2110770678261498021",
+    "url": "https://x.com/JLMelenchon/status/2110770678261498021",
+    "text": "Chers amis économistes hétérodoxes. \nÀ l'occasion de la présentation de notre contre-budget, la presse des milliardaires et l'officialité audiovisuelle nous livrent leur combat normal. Ils font comme si une seule économie serait possible, celle qui a ruiné nos pays au seul profit de petites poignées de profiteurs. Vos voix manquent dans cet univers clos et borné.",
+    "authorId": "80820758",
+    "authorName": "Jean-Luc Mélenchon",
+    "authorUsername": "JLMelenchon",
+    "authorImage": "https://pbs.twimg.com/profile_images/2118639328540635136/p5MJYfmI_normal.jpg",
+    "authorFollowers": 2760430,
+    "authorVerified": true,
+    "createdUtc": 1792081920,
+    "conversationId": "2110770678261498021",
+    "inReplyToId": null,
+    "isReply": false,
+    "lang": "fr",
+    "likeCount": 5794,
+    "retweetCount": 1225,
+    "replyCount": 443,
+    "quoteCount": 153,
+    "bookmarkCount": 234,
+    "viewCount": 757286,
+    "media": []
+   },
+   {
+    "id": "2110702601079542161",
+    "url": "https://x.com/JLMelenchon/status/2110702601079542161",
+    "text": "Comme prévu, le parc des moutons de Macron bêle en cadence contre notre projet de budget, caricature, se donne des titres « d'économistes » et utilise leurs grands mots. Ces gens ont soutenu une politique qui a conduit à 1200 milliards de dette et ils viennent nous donner des leçons. Lamentables. \n\nMais qui les croit encore ? Qui les lit ? Qui les écoute ? De BFM qui ne cite que des économistes hostiles à « L'Opinion », journalistes libéraux qui vivent de subventions publiques, le carnaval marche au pas de la défense de la finance et crache son mépris pour les besoins populaires pris en compte par notre budget. \n\nPrêts à quitter la France comme le patron du Medef, après avoir ri à la proposition d'augmenter les salaires, tout ce monde de l'argent étale son ignorance. Pendant ce temps, la concurrence étrangère se frotte les mains de voir de tels incapables dominer la scène médiatique.",
+    "authorId": "80820758",
+    "authorName": "Jean-Luc Mélenchon",
+    "authorUsername": "JLMelenchon",
+    "authorImage": "https://pbs.twimg.com/profile_images/2118639328540635136/p5MJYfmI_normal.jpg",
+    "authorFollowers": 2760430,
+    "authorVerified": true,
+    "createdUtc": 1792065689,
+    "conversationId": "2110702601079542161",
+    "inReplyToId": null,
+    "isReply": false,
+    "lang": "fr",
+    "likeCount": 5124,
+    "retweetCount": 1406,
+    "replyCount": 358,
+    "quoteCount": 37,
+    "bookmarkCount": 79,
+    "viewCount": 97050,
+    "media": []
+   }
+  ],
+  "next_cursor": "trg1.eyJlIjoiYW55YXBpLnguc2VhcmNoLnBvc3RzIiwidiI6ImN1cl9FdmNpbWhibjdhQWZXUHNFMjV3RmJRIiwicSI6ImI4NmEzNDBkOTlkYWZjNjYifQ"
+ },
+ "raw": null,
+ "_treg": {
+  "served_by": "anyapi.x.search.posts",
+  "provider": "anyapi",
+  "tier": "platform",
+  "outcome": "hit",
+  "tried": [
+   {
+    "endpoint_id": "anyapi.x.search.posts",
+    "provider": "anyapi",
+    "outcome": "hit",
+    "status": 200,
+    "charged_micro": 390
+   }
+  ],
+  "charged_micro": 390
+ }
+}

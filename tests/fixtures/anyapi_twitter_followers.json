@@ -1,0 +1,108 @@
+{
+ "output": {
+  "found": true,
+  "data": [
+   {
+    "id": "1444981119928129189",
+    "username": "abonne0",
+    "name": "Abonné 0",
+    "location": "Paris, France",
+    "createdUtc": 1633348931,
+    "followers": 120,
+    "verified": false,
+    "avatarUrl": ""
+   },
+   {
+    "id": "1260149118094250222",
+    "username": "abonne1",
+    "name": "Abonné 1",
+    "location": "France",
+    "createdUtc": 1589270752,
+    "followers": 340,
+    "verified": false,
+    "avatarUrl": ""
+   },
+   {
+    "id": "1136598567726602430",
+    "username": "abonne2",
+    "name": "Abonné 2",
+    "location": "",
+    "createdUtc": 1559866190,
+    "followers": 75,
+    "verified": false,
+    "avatarUrl": ""
+   },
+   {
+    "id": "339701014",
+    "username": "abonne3",
+    "name": "Abonné 3",
+    "location": "Lyon, France",
+    "createdUtc": 1361200595,
+    "followers": 510,
+    "verified": false,
+    "avatarUrl": ""
+   },
+   {
+    "id": "980811122695727896",
+    "username": "abonne4",
+    "name": "Abonné 4",
+    "location": "A ta gauche",
+    "createdUtc": 1522758569,
+    "followers": 1200,
+    "verified": true,
+    "avatarUrl": ""
+   },
+   {
+    "id": "719659571",
+    "username": "abonne5",
+    "name": "Abonné 5",
+    "location": "",
+    "createdUtc": 1355163141,
+    "followers": 2300,
+    "verified": true,
+    "avatarUrl": ""
+   },
+   {
+    "id": "728720317",
+    "username": "abonne6",
+    "name": "Abonné 6",
+    "location": "Michigan, USA",
+    "createdUtc": 1318364100,
+    "followers": 4100,
+    "verified": true,
+    "avatarUrl": ""
+   },
+   {
+    "id": "1240236294558369389",
+    "username": "abonne7",
+    "name": "Abonné 7",
+    "location": "Kyiv Ukraine",
+    "createdUtc": 1584444374,
+    "followers": 95,
+    "verified": false,
+    "avatarUrl": ""
+   },
+   {
+    "id": "1104405666011175153",
+    "username": "abonne8",
+    "name": "Abonné 8",
+    "location": "🚩🌍",
+    "createdUtc": 1552175804,
+    "followers": 60,
+    "verified": false,
+    "avatarUrl": ""
+   },
+   {
+    "id": "1502037030662327400",
+    "username": "abonne9",
+    "name": "Abonné 9",
+    "location": "Toulouse",
+    "createdUtc": 1646947527,
+    "followers": 180,
+    "verified": false,
+    "avatarUrl": ""
+   }
+  ],
+  "nextCursor": null
+ }
+}

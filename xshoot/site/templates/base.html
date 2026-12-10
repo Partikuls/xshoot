@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titre %}{% endblock %} — xshoot</title>
+<meta name="description" content="Indices d'amplification artificielle sur les comptes X des candidats à l'élection présidentielle de 2027.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="{{ racine }}style.css">
+</head>
+<body>
+<header class="entete-site">
+  <a class="marque" href="{{ racine }}index.html">xshoot</a>
+  <span class="accroche">Indices d'amplification sur X, présidentielle 2027</span>
+  <nav aria-label="Navigation principale">
+    <a href="{{ racine }}index.html">Comparatif</a>
+    <a href="{{ racine }}methode.html">Méthode</a>
+  </nav>
+</header>
+<main>
+{% block contenu %}{% endblock %}
+</main>
+<footer class="pied">
+  <p>Mis à jour le {{ maj }} · méthode v{{ version }} · données <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">{{ licence }}</a> · <a href="{{ racine }}methode.html#donnees">Télécharger les données</a></p>
+  <p><a href="{{ racine }}methode.html">Méthode</a> · <a href="{{ racine }}mentions.html">Mentions légales</a> · <a href="{{ racine }}confidentialite.html">Confidentialité</a> · Signaler une erreur : <a href="mailto:{{ contact }}">{{ contact }}</a></p>
+  <p>Éditeur : {{ editeur }}. Un indice n'est pas une preuve.</p>
+</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% macro pastille(p) %}<span class="pastille p-{{ p.valeur }}">{{ p.libelle }}</span>{% endmacro %}
+
+{% macro ligne_candidat(l) %}
+<tr data-nom="{{ l.nom }}" data-abonnes="{{ l.tri_abonnes }}" data-anomalie="{{ l.tri_anomalie }}">
+  <th scope="row">
+    {% if l.lien %}<a class="lien-ligne" href="{{ l.lien }}">{{ l.nom }}</a>{% else %}{{ l.nom }}{% endif %}
+    <span class="statut">{{ l.statut }}</span>
+  </th>
+  <td class="col-parti" data-libelle="Parti">{{ l.parti }}</td>
+  <td class="nombre col-abonnes" data-libelle="Abonnés sur X">{% if l.compte %}{{ l.abonnes if l.abonnes is not none else "—" }}{% else %}<span class="sans-compte">pas de compte X</span>{% endif %}</td>
+  {% for p in l.pastilles %}
+  <td class="indice" data-famille="{{ p.famille }}">{{ pastille(p) }}</td>
+  {% endfor %}
+</tr>
+{% endmacro %}
+
+{% macro tableau(id, lignes, legende, nom_region) %}
+<div class="defile" tabindex="0" role="region" aria-label="{{ nom_region }}">
+<table id="{{ id }}" class="comparatif">
+  <caption>{{ legende }}</caption>
+  <thead>
+    <tr>
+      <th scope="col" rowspan="2">Candidat</th>
+      <th scope="col" rowspan="2">Parti</th>
+      <th scope="col" rowspan="2" class="nombre">Abonnés</th>
+      <th scope="colgroup" colspan="4" class="groupe">Indices des {{ fenetre }} derniers jours</th>
+    </tr>
+    <tr>
+      <th scope="col">Abonnés</th>
+      <th scope="col">Engagement</th>
+      <th scope="col">Qui répond</th>
+      <th scope="col">Géographie &amp; langues</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for l in lignes %}
+  {{ ligne_candidat(l) }}
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endmacro %}
+
+{% block titre %}Les comptes X des candidats, comparés{% endblock %}
+
+{% block contenu %}
+<section class="intro">
+  <h1>Les comptes X des candidats, comparés</h1>
+  <p>Pour le compte X de chaque candidat à l'élection présidentielle de 2027, ce site montre des indices d'amplification artificielle : gains d'abonnés hors du rythme habituel, engagement atypique des posts, profil des comptes qui répondent, géographie et langues des réponses. Chaque couleur compare les {{ fenetre }} derniers jours au propre passé du compte, jamais aux autres candidats. Un compte peut être suivi, aimé ou amplifié par des tiers à son insu, y compris par des adversaires. <strong>Un indice n'est pas une preuve.</strong></p>
+  <p class="maj">Dernière mise à jour : {{ maj }}. <a class="lien-methode" href="methode.html">Comment c'est calculé</a></p>
+  <p class="legende">
+    <span class="pastille p-habituel">habituel</span>
+    <span class="pastille p-inhabituel">inhabituel</span>
+    <span class="pastille p-tres_inhabituel">très inhabituel</span>
+    <span class="pastille p-insuffisant">données insuffisantes</span>
+  </p>
+</section>
+
+<div class="tri" role="group" aria-labelledby="tri-libelle" hidden>
+  <span id="tri-libelle">Trier par :</span>
+  <button type="button" data-tri="nom" aria-pressed="false">Nom</button>
+  <button type="button" data-tri="abonnes" aria-pressed="false">Abonnés</button>
+  <button type="button" data-tri="anomalie" aria-pressed="true">Anomalies</button>
+</div>
+
+{{ tableau("candidats", lignes, "Candidats suivis", "Tableau des candidats") }}
+
+{% if retirees %}
+<section class="retirees">
+  <h2>Candidatures retirées ou non retenues</h2>
+  <p>Données figées à la date du retrait ; ces comptes ne comptent plus dans les moyennes de comparaison.</p>
+  {{ tableau("non-retenus", retirees, "Candidatures retirées ou non retenues", "Tableau des candidatures retirées ou non retenues") }}
+</section>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="tri.js" defer></script>
+{% endblock %}
