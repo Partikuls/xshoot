@@ -73,6 +73,14 @@ h3 { font-size: 1rem; margin: 16px 0 4px; }
   font-weight: 500;
 }
 
+.p-sans_objet { background: transparent; color: var(--discret); border-color: transparent; }
+.bandeau-demarrage {
+  border-left: 4px solid #2563eb;
+  background: #eff6ff;
+  padding: .6rem .9rem;
+  border-radius: 4px;
+}
+
 /* Accueil ---------------------------------------------------------------------------------- */
 .intro p { max-width: 75ch; }
 .maj { color: var(--discret); }

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% macro pastille(p) %}<span class="pastille p-{{ p.valeur }}">{{ p.libelle }}</span>{% endmacro %}
+{% macro pastille(p) %}{% if p.valeur == "sans_objet" %}<span class="pastille p-sans_objet" aria-label="sans objet : pas de compte X" title="sans objet : pas de compte X">—</span>{% else %}<span class="pastille p-{{ p.valeur }}">{{ p.libelle }}</span>{% endif %}{% endmacro %}
 
 {% macro ligne_candidat(l) %}
 <tr data-nom="{{ l.nom }}" data-abonnes="{{ l.tri_abonnes }}" data-anomalie="{{ l.tri_anomalie }}">
@@ -49,6 +49,9 @@
 <section class="intro">
   <h1>Les comptes X des candidats, comparés</h1>
   <p>Pour le compte X de chaque candidat à l'élection présidentielle de 2027, ce site montre des indices d'amplification artificielle : gains d'abonnés hors du rythme habituel, engagement atypique des posts, profil des comptes qui répondent, géographie et langues des réponses. Chaque couleur compare les {{ fenetre }} derniers jours au propre passé du compte, jamais aux autres candidats. Un compte peut être suivi, aimé ou amplifié par des tiers à son insu, y compris par des adversaires. <strong>Un indice n'est pas une preuve.</strong></p>
+  {% if demarrage %}
+  <p class="bandeau-demarrage" role="status">Collecte en cours depuis le {{ debut_collecte }} : les premiers indices apparaîtront vers le {{ premiers_indices }}. D'ici là, les pastilles restent « données insuffisantes » : une couleur n'est attribuée qu'avec au moins {{ historique_min }} jours d'historique propre.</p>
+  {% endif %}
   <p class="maj">Dernière mise à jour : {{ maj }}. <a class="lien-methode" href="methode.html">Comment c'est calculé</a></p>
   <p class="legende">
     <span class="pastille p-habituel">habituel</span>

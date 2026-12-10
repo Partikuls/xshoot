@@ -14,7 +14,7 @@ import re
 import shutil
 import sys
 import unicodedata
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from importlib import resources
 from pathlib import Path
 
@@ -35,7 +35,8 @@ FICHIERS_STATIQUES = ("style.css", "tri.js")
 ATTRIBUTION = "PARTIKULS — xshoot"
 
 LIBELLES_PASTILLE = {"habituel": "habituel", "inhabituel": "inhabituel",
-                     "tres_inhabituel": "très inhabituel", "insuffisant": "données insuffisantes"}
+                     "tres_inhabituel": "très inhabituel", "insuffisant": "données insuffisantes",
+                     "sans_objet": "—"}
 NOMS_FAMILLES = {"abonnes": "Abonnés", "engagement": "Engagement", "reponses": "Qui répond",
                  "geo": "Géographie & langues"}
 STATUTS = {"declare": "candidature déclarée", "pressenti": "candidature pressentie",
@@ -114,8 +115,25 @@ def slug(handle: str) -> str:
 
 
 def _pastilles(f: FicheCandidat) -> list[dict]:
-    return [{"famille": NOMS_FAMILLES[cle], "valeur": f.pastilles[cle],
-             "libelle": LIBELLES_PASTILLE[f.pastilles[cle]]} for cle in FAMILLES]
+    # Sans compte X, il n'y aura jamais de données : « sans objet », pas « insuffisant ».
+    valeurs = {cle: ("sans_objet" if not f.candidat.handle else f.pastilles[cle]) for cle in FAMILLES}
+    return [{"famille": NOMS_FAMILLES[cle], "valeur": valeurs[cle],
+             "libelle": LIBELLES_PASTILLE[valeurs[cle]]} for cle in FAMILLES]
+
+
+def date_premiers_indices() -> date:
+    """Premier jour où une pastille peut être colorée : HISTORIQUE_MIN_JOURS jours de référence
+    à partir du premier relevé complet, plus la fenêtre évaluée."""
+    return config.DEBUT_COLLECTE_COMPLETE + timedelta(
+        days=config.HISTORIQUE_MIN_JOURS - 1 + config.FENETRE_JOURS)
+
+
+def _en_demarrage(fiches: list[FicheCandidat]) -> bool:
+    """Vrai tant que moins de la moitié des comptes suivis ont au moins une pastille colorée."""
+    suivis = [f for f in fiches if f.candidat.handle and f.candidat.statut != "non_retenu"]
+    colores = [f for f in suivis
+               if any(v not in ("insuffisant", "sans_objet") for v in f.pastilles.values())]
+    return bool(suivis) and len(colores) * 2 < len(suivis)
 
 
 def _anomalie(f: FicheCandidat) -> tuple[int, int, float]:
@@ -342,14 +360,18 @@ def construire_site(data: SiteData, sortie: Path, mesures_dir: Path,
     commun = {"maj": horodatage_fr(data.genere_le), "version": data.methode_version,
               "licence": config.LICENCE, "editeur": config.EDITEUR,
               "directeur_publication": config.DIRECTEUR_PUBLICATION,
-              "contact": config.CONTACT_EMAIL, "fenetre": config.FENETRE_JOURS}
+              "contact": config.CONTACT_EMAIL, "fenetre": config.FENETRE_JOURS,
+              "historique_min": config.HISTORIQUE_MIN_JOURS}
 
     retenues = sorted((f for f in data.fiches if f.candidat.statut != "non_retenu"),
                       key=_ordre_initial)
     retirees = sorted((f for f in data.fiches if f.candidat.statut == "non_retenu"),
                       key=lambda f: _cle_nom(f.candidat.nom))
     _ecrire(env, "index.html", sortie / "index.html", racine="", **commun,
-            lignes=[_ligne(f) for f in retenues], retirees=[_ligne(f) for f in retirees])
+            lignes=[_ligne(f) for f in retenues], retirees=[_ligne(f) for f in retirees],
+            demarrage=_en_demarrage(data.fiches),
+            debut_collecte=date_fr(config.DEBUT_COLLECTE_COMPLETE),
+            premiers_indices=date_fr(date_premiers_indices()))
     for f in data.fiches:
         if f.candidat.handle:
             _ecrire(env, "candidat.html", sortie / "candidats" / f"{slug(f.candidat.handle)}.html",

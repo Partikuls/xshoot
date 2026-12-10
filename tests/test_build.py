@@ -92,8 +92,11 @@ def test_accueil_lignes_pastilles_et_non_retenus(tmp_path):
     assert len(principales) == 2 and len(retirees) == 1
     assert "Chloé Retirée" in retirees[0] and not any("Chloé" in l for l in principales)
     for ligne in principales + retirees:
-        libelles = re.findall(r'<span class="pastille p-[a-z_]+">([^<]+)</span>', ligne)
-        assert len(libelles) == 4 and set(libelles) <= LIBELLES
+        if "pas de compte X" in ligne:
+            assert ligne.count('class="pastille p-sans_objet"') == 4
+        else:
+            libelles = re.findall(r'<span class="pastille p-[a-z_]+">([^<]+)</span>', ligne)
+            assert len(libelles) == 4 and set(libelles) <= LIBELLES
         assert re.findall(r'<td class="indice" data-famille="([^"]+)">', ligne) == [
             "Abonnés", "Engagement", "Qui répond", "Géographie &amp; langues"]
         assert 'data-libelle="Parti"' in ligne and 'data-libelle="Abonnés sur X"' in ligne
@@ -400,3 +403,28 @@ def test_main_construit_depuis_le_dossier_courant(tmp_path, monkeypatch):
     assert "Bruno" in lire(tmp_path / "site_out" / "index.html")
     assert (tmp_path / "site_out" / "donnees" / "profils.csv").exists()
     assert "entrée du journal" in lire(tmp_path / "site_out" / "methode.html")
+
+
+# --- candidats sans compte X et bandeau de démarrage ---------------------------------------------
+
+def test_sans_compte_x_affiche_sans_objet(tmp_path):
+    index = lire(construire(tmp_path, trois_fiches()) / "index.html")
+    ligne = next(l for l in lignes_tableau(index, "candidats") if "pas de compte X" in l)
+    assert "données insuffisantes" not in ligne
+    assert ligne.count('class="pastille p-sans_objet"') == 4
+    assert 'aria-label="sans objet : pas de compte X"' in ligne
+
+
+def test_bandeau_demarrage_tant_que_presque_tout_est_insuffisant(tmp_path):
+    from xshoot.site.build import date_premiers_indices
+    assert date_premiers_indices() == date(2026, 12, 30)
+    index = lire(construire(tmp_path, trois_fiches()) / "index.html")
+    assert 'class="bandeau-demarrage"' in index
+    assert "30 décembre 2026" in index and "10 décembre 2026" in index
+
+
+def test_bandeau_disparait_quand_les_indices_sont_la(tmp_path):
+    colorees = {f: "habituel" for f in ("abonnes", "engagement", "reponses", "geo")}
+    index = lire(construire(tmp_path, [fiche(candidat("A", "aaa"), pastilles=colorees),
+                                       fiche(candidat("B", "bbb"), pastilles=colorees)]) / "index.html")
+    assert "bandeau-demarrage" not in index

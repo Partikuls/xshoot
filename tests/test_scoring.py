@@ -234,7 +234,7 @@ def test_candidat_sans_handle(tmp_path):
     data = run(tmp_path, [sans])
     f = data.fiches[0]
     assert f.abonnes is None
-    assert set(f.pastilles.values()) == {"insuffisant"}
+    assert set(f.pastilles.values()) == {"sans_objet"}   # jamais de données : pas « insuffisant »
     assert set(f.pastilles) == {"abonnes", "engagement", "reponses", "geo"}
     assert f.serie_gains == [] and f.posts == [] and f.reponses_7j == {} and f.geo_7j == {}
 

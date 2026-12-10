@@ -191,7 +191,7 @@ def _evenements(path: Path, handle: str, debut: date, fin: date) -> list[tuple[d
 
 def _fiche_vide(c: Candidat) -> FicheCandidat:
     return FicheCandidat(
-        candidat=c, abonnes=None, pastilles={f: "insuffisant" for f in FAMILLES},
+        candidat=c, abonnes=None, pastilles={f: "sans_objet" for f in FAMILLES},
         score_max={f: None for f in FAMILLES}, serie_gains=[], jours_anormaux=set(), posts=[],
         posts_anormaux=set(), reponses_7j={}, reponses_moyenne_candidats={}, geo_7j={},
         langues_7j={}, evenements=[])
