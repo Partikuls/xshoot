@@ -54,3 +54,8 @@ date,etape,ok,echecs,statut,appels,cout_micro,methode_version
 2026-12-18,reponses,23,9,partiel,68,68000,1.0
 2026-12-18,geo_reponses,15,0,ok,105,12600,1.0
 2026-12-18,geo_abonnes,0,0,ok,0,0,1.0
+2026-12-19,profils,35,0,ok,35,6650,1.0
+2026-12-19,posts,78,0,ok,60,94900,1.0
+2026-12-19,reponses,27,9,partiel,64,64000,1.0
+2026-12-19,geo_reponses,17,0,ok,119,14280,1.0
+2026-12-19,geo_abonnes,0,0,ok,0,0,1.0
