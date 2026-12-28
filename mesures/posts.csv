@@ -1232,3 +1232,7 @@ date_mesure,handle,post_id,cree_utc,est_reponse,likes,retweets,citations,reponse
 2026-12-27,f_asselineau,2136418298786972128,2026-12-25T11:06:29+00:00,False,2221,1004,24,41,33464,85,387701,fr,https://x.com/i/web/status/2136418298786972128,anyapi.x.search.posts
 2026-12-27,dupontaignan,2136486901603328055,2026-12-25T15:39:06+00:00,False,361,90,2,7,7356,8,470282,fr,https://x.com/i/web/status/2136486901603328055,anyapi.x.search.posts
 2026-12-27,dupontaignan,2136356279509463547,2026-12-25T07:00:03+00:00,False,674,129,2,28,6557,8,470282,fr,https://x.com/i/web/status/2136356279509463547,anyapi.x.search.posts
+2026-12-28,dupontaignan,2136884757510185318,2026-12-26T18:00:02+00:00,False,160,73,2,9,4232,1,470326,fr,https://x.com/dupontaignan/status/2136884757510185318,anyapi.x.search.posts
+2026-12-28,dupontaignan,2136854552217604554,2026-12-26T16:00:00+00:00,False,719,282,5,25,15621,7,470326,fr,https://x.com/dupontaignan/status/2136854552217604554,anyapi.x.search.posts
+2026-12-28,dupontaignan,2136823596102099150,2026-12-26T13:57:00+00:00,False,1093,438,8,27,13486,31,470326,fr,https://x.com/dupontaignan/status/2136823596102099150,anyapi.x.search.posts
+2026-12-28,dupontaignan,2136718665445724606,2026-12-26T07:00:02+00:00,False,885,334,6,46,12098,12,470326,fr,https://x.com/dupontaignan/status/2136718665445724606,anyapi.x.search.posts
